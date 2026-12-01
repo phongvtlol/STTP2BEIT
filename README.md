@@ -21,7 +21,7 @@ python -m http.server 8765 --directory "D:\WORK\STTP2B APP\3D Model\web"
 ```
 Mở http://localhost:8765. Phải chạy qua HTTP, không mở trực tiếp file `index.html`.
 
-Đưa lên mạng: chép nguyên thư mục `web/` lên GitHub Pages hoặc bất kỳ web server tĩnh nào.
+Đưa lên mạng: GitHub Pages → Settings → Pages → Branch `main`, thư mục `/ (root)`. File `index.html` ở gốc tự chuyển sang `web/`. Có thể chép riêng thư mục `web/` lên bất kỳ web server tĩnh nào.
 
 ## Cập nhật khi có model mới
 
