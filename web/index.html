@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STT P2B · Digital Twin EIT</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="badge" id="badge">STT2B</span><div><h1 id="title">Giàn STT P2B · Tiến độ thi công EIT</h1><small id="source">Đang tải mô hình…</small></div></div>
+  <div class="actions">
+    <button id="importBtn">Nhập tiến độ</button>
+    <button id="exportBtn" class="primary">Xuất tiến độ</button>
+  </div>
+</header>
+
+<section class="viewbar">
+  <label>Sàn <select id="deck"><option value="all">Toàn bộ giàn</option></select></label>
+  <label class="check"><input type="checkbox" id="floorOnly" disabled> Chỉ hiện sàn này</label>
+  <label>Góc nhìn <select id="angle"><option value="iso">Isometric</option><option value="top">Từ trên</option><option value="front">Mặt trước</option><option value="right">Mặt bên</option></select></label>
+  <button id="fit">Vừa khung</button>
+  <button id="isolate">Cô lập</button>
+  <span class="sep"></span>
+  <label class="check"><input type="checkbox" id="showStructure" checked> Kết cấu</label>
+  <label class="check"><input type="checkbox" id="showPiping" checked> Ống</label>
+  <label class="check"><input type="checkbox" id="showOther" checked> Khác</label>
+  <label>Độ mờ nền <input type="range" id="bgOpacity" min="0" max="100" value="12"> <span id="bgOpacityValue">12%</span></label>
+</section>
+
+<section class="kpis" id="kpis"></section>
+<section class="progress"><h2 id="progressTitle">Support</h2><div class="progress-cards" id="progressCards"></div></section>
+
+<main class="workspace">
+  <div class="viewport" id="viewport">
+    <canvas id="scene" aria-label="Mô hình 3D"></canvas>
+    <div class="loading" id="loading">Đang tải mô hình…</div>
+    <div class="legend">
+      <span><i style="background:#cbd0d5"></i>Chưa làm</span><span><i style="background:#facc15"></i>Đã chế tạo</span>
+      <span><i style="background:#3b82f6"></i>Đã lắp đặt</span><span><i style="background:#22c55e"></i>Hàn full</span>
+      <span><i style="background:#ef4444"></i>Bị vướng</span>
+    </div>
+  </div>
+  <aside class="detail" id="detail"><div class="empty">⌖<h3>Chọn đối tượng</h3><p>Click vào mô hình hoặc bảng bên dưới.</p></div></aside>
+</main>
+
+<section class="register">
+  <div class="filters">
+    <input id="search" type="search" placeholder="Tìm tag, zone, site…">
+    <select id="groupFilter"><option value="all">Tất cả nhóm</option></select>
+    <select id="stageFilter"></select>
+    <span id="summary"></span>
+    <button id="exportFiltered">Xuất CSV danh sách</button>
+  </div>
+  <table>
+    <thead><tr><th>Tag</th><th>Nhóm</th><th>Sàn</th><th>Zone</th><th>Chế tạo</th><th>Lắp đặt</th><th>Hàn full</th><th>Vướng</th><th>Trạng thái</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="pager"><button id="prev">‹ Trước</button><span id="pageInfo"></span><button id="next">Sau ›</button></div>
+</section>
+
+<dialog id="modal"><div class="modal-head"><h3 id="modalTitle"></h3><button id="closeModal" aria-label="Đóng">✕</button></div><div id="modalBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Source model and raw export are too large for git
+*.nwd
+*.nwf
+*.nwc
+export/
+
+# Build outputs
+tools/exporter/*.dll
+__pycache__/
+*.pyc
